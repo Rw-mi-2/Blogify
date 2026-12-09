@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("./partials/head") %>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            background-attachment: fixed;
+            background-size: cover;
+            color: white; /* Optional: ensures text is readable on dark background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card-img-top {
+            height: 180px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #99c8e9, #2886a5);
+            color: black; /* Ensures text inside cards is visible */
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+
+            line-clamp: 2;
+            box-orient: vertical;
+            display: box;
+        }
+    </style>
+    
+
+    <title>Home Page</title>
+</head>
+<body>
+    <%- include("./partials/nav-bar") %>
+
+    <div class="container mt-4 d-flex justify-content-center">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                <% blogs.forEach(blog => { %>
+                    <div class="col mb-4">
+                        <div class="card h-100">
+                            <img src="<%= blog.coverImageURL %>" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title"><%= blog.title %></h5>
+                                <a href="/blog/<%= blog._id %>" class="btn btn-outline-info">Read Blog</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+    </div>
+
+
+    <%- include("./partials/scripts") %>
+</body>
+</html>
